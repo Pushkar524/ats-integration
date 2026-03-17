@@ -1,0 +1,45 @@
+service: ats-integration
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: us-east-1
+  environment:
+    ATS_API_KEY: ${env:ATS_API_KEY}
+    ATS_BASE_URL: ${env:ATS_BASE_URL}
+
+plugins:
+  - serverless-offline
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: false
+
+functions:
+  # Endpoint: GET /jobs
+  listJobs:
+    handler: handler.list_jobs
+    events:
+      - http:
+          path: jobs
+          method: get
+          cors: true
+
+  # Endpoint: POST /candidates
+  createCandidate:
+    handler: handler.create_candidate
+    events:
+      - http:
+          path: candidates
+          method: post
+          cors: true
+
+  # Endpoint: GET /applications
+  listApplications:
+    handler: handler.list_applications
+    events:
+      - http:
+          path: applications
+          method: get
+          cors: true
